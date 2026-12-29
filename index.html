@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="referrer" content="no-referrer" />
+<title>G.N Hospitality Services — Cloud 9, Navras &amp; Banquets</title>
+<meta name="description" content="G.N Hospitality Services: signature dining at Cloud 9 and Navras, wedding and corporate banquet halls, and bespoke catering." />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#0b5a16" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+<script>
+try {
+  var _t = localStorage.getItem("gnh_site_theme_v1");
+  if (_t === "dark" || (!_t && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+    document.documentElement.setAttribute("data-theme", "dark");
+  }
+} catch (_) {}
+</script>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="scrapbook.css" />
+</head>
+<body>
+<a href="#mainContent" class="skip-link">Skip to main content</a>
+
+<!-- Live Promo & Delivery Highlights Ticker -->
+<div class="promo-ticker" role="region" aria-label="Offers and updates">
+  <div class="promo-ticker-track">
+    <a href="#notices"><span class="ticker-dot">✦</span> NEW YEAR EVE @POI · 15% Early Bird Discount (Book by 29 Dec, 8 PM · +91 75968 27576)</a>
+    <span><span class="ticker-dot">✦</span> FREE Home Delivery on Orders ₹350+ (₹50 under ₹350 · No packing charge)</span>
+    <span><span class="ticker-dot">✦</span> No Extra Packing Charge for Roti &amp; Naan (Cloud 9 ₹10 · Navras ₹7 others)</span>
+    <span><span class="ticker-dot">✦</span> QR / UPI Payment Only · Cloud 9 Closed on Mondays (Navras Open)</span>
+    <a href="#notices"><span class="ticker-dot">✦</span> NEW YEAR EVE @POI · 15% Early Bird Discount (Book by 29 Dec, 8 PM · +91 75968 27576)</a>
+    <span><span class="ticker-dot">✦</span> FREE Home Delivery on Orders ₹350+ (₹50 under ₹350 · No packing charge)</span>
+    <span><span class="ticker-dot">✦</span> No Extra Packing Charge for Roti &amp; Naan (Cloud 9 ₹10 · Navras ₹7 others)</span>
+    <span><span class="ticker-dot">✦</span> QR / UPI Payment Only · Cloud 9 Closed on Mondays (Navras Open)</span>
+  </div>
+</div>
+
+<!-- Sticky Navigation Header -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#" class="brand" aria-label="G.N Hospitality Services Home">
+      <span class="brand-mark" aria-hidden="true"><img src="assets/logo-mark.png" alt="" /></span>
+      <span>
+        <span class="brand-title" style="display:block;">G.N Hospitality</span>
+        <span class="brand-sub" style="display:block;">Cloud 9 · Navras · Banquets</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary Navigation">
+      <a href="#outlets">Outlets</a>
+      <a href="#menu">Menu &amp; Delivery</a>
+      <a href="#banquets">Banquets</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#notices">Offers &amp; Events</a>
+    </nav>
+
+    <div class="header-actions">
+      <button id="btnThemeToggle" type="button" class="icon-btn" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle theme">
+        <svg id="iconSun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button id="btnHeaderCart" type="button" class="btn btn-outline btn-sm" onclick="openCartModal()" aria-label="Open food order cart">
+        Cart (<span id="headerCartCount">0</span>)
+      </button>
+      <a href="#book" class="btn btn-primary btn-sm header-cta-desktop">Book Table</a>
+      <button id="btnMobileMenu" type="button" class="icon-btn mobile-menu-btn" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobileDrawer" class="mobile-drawer hidden">
+    <nav aria-label="Mobile Navigation">
+      <a href="#outlets" onclick="toggleMobileMenu(false)">Outlets (Cloud 9 &amp; Navras)</a>
+      <a href="#menu" onclick="toggleMobileMenu(false)">Menu &amp; Food Delivery</a>
+      <a href="#banquets" onclick="toggleMobileMenu(false)">Banquets &amp; Catering</a>
+      <a href="#reviews" onclick="toggleMobileMenu(false)">Guest Reviews</a>
+      <a href="#faq" onclick="toggleMobileMenu(false)">FAQ</a>
+      <a href="#notices" onclick="toggleMobileMenu(false)">Notice Board · Offers &amp; Events</a>
+      <a href="#book" class="btn btn-primary" style="margin-top:8px;" onclick="toggleMobileMenu(false)">Book Event / Table</a>
+    </nav>
+  </div>
+</header>
+
+<main id="mainContent">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div id="heroStatusBadge" class="eyebrow"><span class="live-pulse" aria-hidden="true"></span>Open for Direct Delivery &amp; 2027 Celebrations</div>
+        <h2>Fresh From Cloud IX &amp; Navras — Straight to Your Door.</h2>
+        <p class="hero-lead">
+          Welcome to <strong>G.N Hospitality Services</strong> — enjoy restaurant-rate home delivery, signature lounge dining at
+          <strong>Cloud 9</strong> and <strong>Navras</strong>, wedding banquet halls, and bespoke catering with zero platform markups.
+        </p>
+        <div class="hero-perks">
+          <span class="perk-chip gold">FREE Delivery ₹350+</span>
+          <span class="perk-chip">No Extra Charge: Roti &amp; Naan Packing</span>
+          <span class="perk-chip">QR / UPI Payment Only</span>
+          <span class="perk-chip">Cloud 9 ₹10 · Navras ₹7 Pack</span>
+        </div>
+        <div class="hero-ctas">
+          <a href="#menu" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            Order Food Delivery
+          </a>
+          <a href="#notices" class="btn btn-gold">Offers &amp; Events Board</a>
+          <a href="#book" class="btn btn-outline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Book Table / Event
+          </a>
+        </div>
+        <div class="hero-metrics">
+          <div>
+            <div class="metric-val">2 Venues</div>
+            <div class="metric-lbl">Cloud 9 &amp; Navras</div>
+          </div>
+          <div>
+            <div class="metric-val">4+ Cuisines</div>
+            <div class="metric-lbl">Indian, Tandoor, Oriental &amp; Gala</div>
+          </div>
+          <div>
+            <div class="metric-val">Full Service</div>
+            <div class="metric-lbl">Dining, Weddings &amp; Events</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <div class="hero-brand-panel" role="img" aria-label="G.N Hospitality Services — Cloud IX Silver Lining Bar and Navras Restaurant &amp; Catering">
+          <div class="hero-brand-card">
+            <img src="assets/logo.png" alt="GN Hospitality — Restaurant &amp; Catering" width="320" height="219" />
+          </div>
+          <div class="hero-brand-meta">
+            <span>Cloud IX · Silver Lining Bar</span>
+            <i aria-hidden="true">◆</i>
+            <span>Navras · Restaurant &amp; Catering</span>
+          </div>
+        </div>
+        <div class="hero-floating-card">
+          <div>
+            <strong>Now Booking 2027 Celebrations &amp; Dining</strong>
+            <span>Private tables, weddings, receptions &amp; corporate events</span>
+          </div>
+          <a href="#book" class="btn btn-gold btn-sm">Enquire Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Outlets Showcase -->
+  <section id="outlets" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Signature Hospitality Outlets</h2>
+          <p>Distinct atmospheres tailored for relaxed family dinners, celebratory evenings, and curated multi-cuisine dining.</p>
+        </div>
+        <a href="#book" class="btn btn-outline btn-sm">Reserve a Table</a>
+      </div>
+
+      <div class="outlets-grid">
+        <article class="venue-card">
+          <div class="venue-img-wrap venue-emblem-panel venue-cloud9">
+            <div class="venue-emblem-inner">
+              <span class="venue-emblem-kicker">G.N HOSPITALITY</span>
+              <strong>CLOUD IX</strong>
+              <em>Restaurant &amp; Silver Lining Bar</em>
+            </div>
+            <span class="venue-tag">CLOUD IX · LOUNGE &amp; DINING</span>
+          </div>
+          <div class="venue-body">
+            <h3>Cloud 9</h3>
+            <p>Vibrant contemporary dining lounge crafted for celebratory evenings, group gatherings, and freshly fired tandoor and oriental signatures.</p>
+            <ul class="venue-highlights">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Clay-oven Tandoor, Indian &amp; Oriental kitchen brigades</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lounge seating &amp; Silver Lining Bar ideal for celebrations</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Direct delivery, counter pickup &amp; group pre-bookings</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><strong>Open Tue – Sun · Closed on Mondays (Weekly Off)</strong></li>
+            </ul>
+            <div class="outlet-contact-row">
+              <a href="tel:+917596827576" class="contact-chip">+91 75968 27576</a>
+              <a href="mailto:cloud9@gnhost.qd.je" class="contact-chip">cloud9@gnhost.qd.je</a>
+            </div>
+            <div class="venue-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="selectMenuOutlet('cloud9', true)">Order Cloud 9 Delivery</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="prefillBooking('Cloud 9 Dining')">Reserve Table</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="venue-card">
+          <div class="venue-img-wrap venue-emblem-panel venue-navras">
+            <div class="venue-emblem-inner">
+              <span class="venue-emblem-kicker">G.N HOSPITALITY</span>
+              <strong>NAVRAS</strong>
+              <em>नवरस · Restaurant &amp; Catering</em>
+            </div>
+            <span class="venue-tag">REFINED DINING</span>
+          </div>
+          <div class="venue-body">
+            <h3>Navras</h3>
+            <p>Thoughtfully paced fine hospitality rooted in rich flavours, attentive floor captain service, and graceful hosting for intimate and formal occasions.</p>
+            <ul class="venue-highlights">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Breakfast, Momos, Tandoor, Indian &amp; Chinese mains</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Dedicated table captain service &amp; private dining corners</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Direct delivery, outdoor catering &amp; milestone hosting</li>
+            </ul>
+            <div class="outlet-contact-row">
+              <a href="tel:+917596837576" class="contact-chip">+91 75968 37576</a>
+              <a href="mailto:navras@gnhost.qd.je" class="contact-chip">navras@gnhost.qd.je</a>
+            </div>
+            <div class="venue-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="selectMenuOutlet('navras', true)">Order Navras Delivery</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="prefillBooking('Navras Dining')">Reserve Table</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Special Notice Board: Upcoming Events, Live Offers & Marketing Campaigns -->
+  <!-- Interactive Menus & Direct Delivery System -->
+  <section id="menu" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Menus &amp; Direct Delivery</h2>
+          <p>Browse the complete Cloud IX &amp; Navras menus, customize portions, and order directly with transparent +5% GST billing.</p>
+        </div>
+        <div class="menu-mode-switch" role="group" aria-label="Order fulfillment mode">
+          <button type="button" class="pill-btn active" data-order-mode="delivery" aria-pressed="true" onclick="setOrderMode('delivery')">Home Delivery</button>
+          <button type="button" class="pill-btn" data-order-mode="pickup" aria-pressed="false" onclick="setOrderMode('pickup')">Self-Pickup</button>
+          <button type="button" class="pill-btn" data-order-mode="prebook" aria-pressed="false" onclick="setOrderMode('prebook')">Dine-In Prebook</button>
+        </div>
+      </div>
+
+      <div class="menu-outlet-tabs" role="group" aria-label="Select restaurant menu">
+        <button type="button" class="outlet-tab-btn active" data-menu-outlet="cloud9" aria-pressed="true" onclick="selectMenuOutlet('cloud9')">
+          <div>
+            <strong>Cloud IX · Silver Lining Bar</strong>
+            <span>+91 75968 27576 · cloud9@gnhost.qd.je</span>
+          </div>
+          <span class="tab-badge">11 Sections</span>
+        </button>
+        <button type="button" class="outlet-tab-btn" data-menu-outlet="navras" aria-pressed="false" onclick="selectMenuOutlet('navras')">
+          <div>
+            <strong>Navras Restaurant &amp; Catering</strong>
+            <span>+91 75968 37576 · navras@gnhost.qd.je</span>
+          </div>
+          <span class="tab-badge">14 Sections</span>
+        </button>
+      </div>
+
+      <p id="menuLoadingStatus" class="sr-only" role="status"></p>
+      <div id="menuOutletBanner" class="menu-outlet-banner skeleton" aria-busy="true" inert aria-hidden="true">
+        <div class="skel-between" style="flex-wrap:wrap;">
+          <div class="skel-card-lines" style="min-width:220px;">
+            <span class="skel-line h-md" style="width:52%;"></span>
+            <span class="skel-line w-85"></span>
+          </div>
+          <div class="skel-row">
+            <span class="skel-pill" style="width:128px;height:32px;border-radius:9px;"></span>
+            <span class="skel-pill" style="width:146px;height:32px;border-radius:9px;"></span>
+          </div>
+        </div>
+        <span class="skel-block" style="height:54px;margin-top:12px;border-radius:10px;"></span>
+      </div>
+
+      <div class="menu-view-switch" role="group" aria-label="Menu view mode">
+        <div class="menu-view-pills">
+          <button type="button" class="view-tab-btn active" data-menu-view="scrapbook" aria-pressed="true" onclick="setMenuViewMode('scrapbook')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v17H4.5A2.5 2.5 0 0 0 2 22V5.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v17h6.5a2.5 2.5 0 0 1 2.5 2V5.5z"/></svg>
+            3D Scrapbook
+          </button>
+          <button type="button" class="view-tab-btn" data-menu-view="grid" aria-pressed="false" onclick="setMenuViewMode('grid')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            Full Grid Menu
+          </button>
+        </div>
+        <span class="menu-view-hint">Turn pages by hand · Peel dishes to 3D board · Pull cheese / break yolk · Paste stickers · 5-Room Carousel</span>
+      </div>
+
+      <div id="scrapbookSection"></div>
+
+      <div id="classicGridSection" class="hidden">
+      <div class="menu-controls-bar">
+        <div class="menu-search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="menuSearchInput" type="search" placeholder="Search dishes (e.g. Paneer, Butter Chicken, Momo, Naan)..." oninput="setMenuSearch(this.value)" />
+        </div>
+        <button id="btnVegFilter" type="button" class="pill-btn" aria-pressed="false" onclick="toggleVegOnlyFilter()">Pure Veg Only</button>
+        <button type="button" class="btn btn-gold btn-sm" onclick="openCartModal()">View Order Basket</button>
+      </div>
+
+      <div class="menu-cat-bar-head">
+        <div><strong>Browse by Category</strong> <span>· Tap a category to filter</span></div>
+        <button id="btnResetCat" type="button" class="btn btn-outline btn-sm hidden" onclick="setMenuCategory('all')">Show All Sections</button>
+      </div>
+      <div id="menuCatPills" class="menu-cat-scroll skeleton" role="group" aria-label="Filter menu categories" aria-busy="true" inert aria-hidden="true">
+        <span class="skel-cat-chip"><span class="skel-circle" style="width:28px;height:28px;"></span><span class="skel-line" style="width:64px;"></span></span>
+        <span class="skel-cat-chip"><span class="skel-circle" style="width:28px;height:28px;"></span><span class="skel-line" style="width:78px;"></span></span>
+        <span class="skel-cat-chip"><span class="skel-circle" style="width:28px;height:28px;"></span><span class="skel-line" style="width:56px;"></span></span>
+        <span class="skel-cat-chip"><span class="skel-circle" style="width:28px;height:28px;"></span><span class="skel-line" style="width:82px;"></span></span>
+        <span class="skel-cat-chip"><span class="skel-circle" style="width:28px;height:28px;"></span><span class="skel-line" style="width:68px;"></span></span>
+        <span class="skel-cat-chip"><span class="skel-circle" style="width:28px;height:28px;"></span><span class="skel-line" style="width:52px;"></span></span>
+      </div>
+      <div id="menuItemsWrap" class="skeleton" aria-busy="true" inert aria-hidden="true">
+        <div class="menu-cat-group">
+          <div class="menu-cat-head">
+            <div class="menu-cat-title-row">
+              <span class="skel-block" style="width:44px;height:44px;border-radius:11px;flex:none;"></span>
+              <div class="skel-card-lines" style="width:180px;"><span class="skel-line h-md" style="width:150px;"></span></div>
+            </div>
+            <span class="skel-pill" style="width:64px;height:24px;"></span>
+          </div>
+          <div class="menu-items-grid">
+            <article class="menu-item-card"><div class="menu-item-main"><span class="skel-thumb-box"></span><div class="skel-card-lines"><span class="skel-line h-md"></span><span class="skel-line w-40"></span><span class="skel-line w-55"></span></div></div><div class="menu-item-foot"><span class="skel-line w-40"></span><span class="skel-pill" style="width:68px;height:32px;border-radius:9px;"></span></div></article>
+            <article class="menu-item-card"><div class="menu-item-main"><span class="skel-thumb-box"></span><div class="skel-card-lines"><span class="skel-line h-md w-85"></span><span class="skel-line w-40"></span><span class="skel-line w-55"></span></div></div><div class="menu-item-foot"><span class="skel-line w-40"></span><span class="skel-pill" style="width:68px;height:32px;border-radius:9px;"></span></div></article>
+            <article class="menu-item-card"><div class="menu-item-main"><span class="skel-thumb-box"></span><div class="skel-card-lines"><span class="skel-line h-md w-70"></span><span class="skel-line w-40"></span><span class="skel-line w-55"></span></div></div><div class="menu-item-foot"><span class="skel-line w-40"></span><span class="skel-pill" style="width:68px;height:32px;border-radius:9px;"></span></div></article>
+            <article class="menu-item-card"><div class="menu-item-main"><span class="skel-thumb-box"></span><div class="skel-card-lines"><span class="skel-line h-md"></span><span class="skel-line w-40"></span><span class="skel-line w-55"></span></div></div><div class="menu-item-foot"><span class="skel-line w-40"></span><span class="skel-pill" style="width:68px;height:32px;border-radius:9px;"></span></div></article>
+            <article class="menu-item-card"><div class="menu-item-main"><span class="skel-thumb-box"></span><div class="skel-card-lines"><span class="skel-line h-md w-85"></span><span class="skel-line w-40"></span><span class="skel-line w-55"></span></div></div><div class="menu-item-foot"><span class="skel-line w-40"></span><span class="skel-pill" style="width:68px;height:32px;border-radius:9px;"></span></div></article>
+            <article class="menu-item-card"><div class="menu-item-main"><span class="skel-thumb-box"></span><div class="skel-card-lines"><span class="skel-line h-md w-70"></span><span class="skel-line w-40"></span><span class="skel-line w-55"></span></div></div><div class="menu-item-foot"><span class="skel-line w-40"></span><span class="skel-pill" style="width:68px;height:32px;border-radius:9px;"></span></div></article>
+          </div>
+        </div>
+      </div>
+      </div><!-- /#classicGridSection -->
+    </div>
+  </section>
+
+  <!-- Banquets, Catering & Hospitality Operations -->
+  <section id="banquets" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Banquet Halls, Catering &amp; Event Services</h2>
+          <p>From wedding receptions and anniversary dinners to structured corporate gatherings, our culinary and floor service teams manage every detail.</p>
+        </div>
+      </div>
+
+      <div class="banquet-feature">
+        <div class="banquet-photo banquet-emblem-panel">
+          <div class="venue-emblem-inner">
+            <span class="venue-emblem-kicker">CELEBRATIONS &amp; HOSPITALITY</span>
+            <strong>G.N Banquets &amp; Catering</strong>
+            <em>Weddings · Receptions · Corporate Galas · Outdoor Catering</em>
+          </div>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:10px;">Turnkey Event Management</div>
+          <h3 style="margin:0 0 10px; font-family:var(--serif); font-size:25px; line-height:1.2;">Full-Service Celebrations Without the Stress.</h3>
+          <p style="margin:0 0 16px; color:var(--muted); font-size:14.5px;">
+            Partner directly with G.N Hospitality management for seating layout planning, custom live counters (Indian, Tandoor, Chinese &amp; Desserts), trained hospitality stewards, and seamless guest flow.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="prefillBooking('Banquet & Wedding Hall')">Plan an Event</button>
+            <button type="button" class="btn btn-outline" onclick="prefillBooking('Outdoor Catering')">Request Catering Quote</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"/></svg>
+          </div>
+          <h3>Weddings &amp; Receptions</h3>
+          <p>Custom buffet spreads, bridal family dining care, live chaat/tandoor counters, and coordinated banquet floor captains.</p>
+          <button type="button" class="btn btn-outline btn-sm" onclick="prefillBooking('Banquet & Wedding Hall')">Enquire Dates</button>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </div>
+          <h3>Corporate Events</h3>
+          <p>Offsite lunches, executive dinners, press meets, and award evenings with crisp timing and tailored beverage service.</p>
+          <button type="button" class="btn btn-outline btn-sm" onclick="prefillBooking('Corporate Event')">Corporate Desk</button>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M8 21h8M12 17v4M6 3h12l-1.5 9a4.5 4.5 0 0 1-9 0L6 3z"/></svg>
+          </div>
+          <h3>Private Celebrations</h3>
+          <p>Birthdays, anniversaries, and family milestones with reserved sections at Cloud 9 or Navras and flexible per-plate packages.</p>
+          <button type="button" class="btn btn-outline btn-sm" onclick="prefillBooking('Cloud 9 Dining')">Book Party</button>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12h18M5 12a7 7 0 0 1 14 0M4 16h16v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2z"/></svg>
+          </div>
+          <h3>Outdoor Catering</h3>
+          <p>Full kitchen brigade and uniformed service team brought directly to your home terrace, farmhouse, or private venue.</p>
+          <button type="button" class="btn btn-outline btn-sm" onclick="prefillBooking('Outdoor Catering')">Request Quote</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guest Experiences / Reviews -->
+  <section id="reviews" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Guest Impressions</h2>
+          <p>Highlights of what guests value most when dining or hosting celebrations with G.N Hospitality.</p>
+        </div>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="review-quote">“Warm floor hospitality from welcome to dessert. Our family anniversary dinner at Cloud 9 had hot, freshly plated starters arriving on schedule without ever feeling rushed.”</p>
+          <div class="review-author">
+            <strong>Family Anniversary Dinner</strong>
+            Cloud 9 Outlet
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="review-quote">“Hosting our team offsite dinner at Navras was effortless — the menu balance between Tandoor, Indian mains, and live counters delighted both vegetarian and non-vegetarian guests.”</p>
+          <div class="review-author">
+            <strong>Corporate Offsite Gathering</strong>
+            Navras Dining
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="review-quote">“Clean presentation, coordinated service captains, and transparent per-plate pricing made our evening reception smooth for over 200 guests.”</p>
+          <div class="review-author">
+            <strong>Evening Reception Banquet</strong>
+            G.N Banquets &amp; Catering
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Form & FAQ -->
+  <section id="book" class="section section-alt">
+    <div class="container book-faq-grid">
+      <div class="card-box">
+        <h2 style="margin:0 0 6px; font-family:var(--serif); font-size:26px;">Reserve a Table or Plan an Event</h2>
+        <p style="margin:0 0 14px; color:var(--muted); font-size:14px;">Share your preferred outlet, date, and approximate guest count — routed directly to the right hospitality desk.</p>
+        <div class="direct-contact-strip">
+          <div><strong>Cloud 9 Desk:</strong> <a href="tel:+917596827576">+91 75968 27576</a> · <a href="mailto:cloud9@gnhost.qd.je">cloud9@gnhost.qd.je</a></div>
+          <div><strong>Navras &amp; Catering Desk:</strong> <a href="tel:+917596837576">+91 75968 37576</a> · <a href="mailto:navras@gnhost.qd.je">navras@gnhost.qd.je</a></div>
+        </div>
+
+        <form onsubmit="event.preventDefault(); handleBookingSubmit('whatsapp');">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="bkName">Your Name</label>
+              <input id="bkName" type="text" placeholder="Full Name" required />
+            </div>
+            <div class="form-field">
+              <label for="bkPhone">Phone / WhatsApp Number</label>
+              <input id="bkPhone" type="tel" placeholder="+91 98XXX XXXXX" required />
+            </div>
+            <div class="form-field">
+              <label for="bkOutlet">Preferred Outlet</label>
+              <select id="bkOutlet" onchange="updateCloud9OffDayHint()">
+                <option value="Cloud 9">Cloud 9 (Closed Mondays)</option>
+                <option value="Navras">Navras (Restaurant &amp; Catering)</option>
+                <option value="Either / Both Outlets">Either / Both Outlets</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="bkService">Event / Booking Type</label>
+              <select id="bkService" onchange="toggleCustomEventField()">
+                <option value="Table Reservation">Table Reservation</option>
+                <option value="Birthday Party">Birthday Party</option>
+                <option value="Get-Together">Get-Together</option>
+                <option value="Anniversary Celebration">Anniversary Celebration</option>
+                <option value="Banquet & Wedding Hall">Banquet &amp; Wedding Hall</option>
+                <option value="Corporate Event">Corporate Event / Gala</option>
+                <option value="Outdoor Catering">Outdoor Catering</option>
+                <option value="Other Event">Other Type of Event</option>
+              </select>
+            </div>
+            <div id="bkCustomEventWrap" class="form-field full hidden">
+              <label for="bkCustomEvent">Specify Event Type</label>
+              <input id="bkCustomEvent" type="text" placeholder="e.g. Ring ceremony, baby shower, farewell, reunion..." />
+            </div>
+            <div class="form-field">
+              <label for="bkDate">Preferred Date</label>
+              <input id="bkDate" type="date" required onchange="updateCloud9OffDayHint()" />
+            </div>
+            <div class="form-field">
+              <label for="bkGuests">Approx. Guests</label>
+              <input id="bkGuests" type="number" min="1" max="2000" value="4" required />
+            </div>
+            <div id="bkCloud9OffHint" class="form-field full hidden">
+              <div class="form-status show warn" style="margin-top:0;">Cloud 9 is closed on Mondays (weekly off). Please choose Tuesday–Sunday or switch Preferred Outlet to <strong>Navras</strong>.</div>
+            </div>
+            <div class="form-field full">
+              <label>Quick Menu Selection <span style="font-weight:400;">(Optional — tap to add)</span></label>
+              <div id="bkQuickMenu" class="quick-menu-grid" role="group" aria-label="Quick event menu selections">
+                <button type="button" class="qm-chip" data-qm="Tandoor & Starters" aria-pressed="false" onclick="toggleQuickMenuChip(this)">Tandoor &amp; Starters</button>
+                <button type="button" class="qm-chip" data-qm="Chinese & Noodles" aria-pressed="false" onclick="toggleQuickMenuChip(this)">Chinese &amp; Noodles</button>
+                <button type="button" class="qm-chip" data-qm="Indian Mains" aria-pressed="false" onclick="toggleQuickMenuChip(this)">Indian Mains</button>
+                <button type="button" class="qm-chip" data-qm="Roti & Naan" aria-pressed="false" onclick="toggleQuickMenuChip(this)">Roti &amp; Naan</button>
+                <button type="button" class="qm-chip" data-qm="Momos & Snacks" aria-pressed="false" onclick="toggleQuickMenuChip(this)">Momos &amp; Snacks</button>
+                <button type="button" class="qm-chip" data-qm="Biryani & Pulao" aria-pressed="false" onclick="toggleQuickMenuChip(this)">Biryani &amp; Pulao</button>
+                <button type="button" class="qm-chip" data-qm="Mocktails & Drinks" aria-pressed="false" onclick="toggleQuickMenuChip(this)">Mocktails &amp; Drinks</button>
+                <button type="button" class="qm-chip" data-qm="Desserts" aria-pressed="false" onclick="toggleQuickMenuChip(this)">Desserts</button>
+                <button type="button" class="qm-chip" data-qm="Custom / Discuss Later" aria-pressed="false" onclick="toggleQuickMenuChip(this)">Custom / Discuss Later</button>
+              </div>
+            </div>
+            <div class="form-field full">
+              <label for="bkNotes">Cuisine Preferences, Dietary Notes or Occasion</label>
+              <textarea id="bkNotes" rows="3" placeholder="e.g. Pure veg/Jain section needed, cake/decor notes, stage or sound requirements..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Send via WhatsApp</button>
+          </div>
+          <div id="bookingStatus" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div id="faq">
+        <h2 style="margin:0 0 6px; font-family:var(--serif); font-size:26px;">Frequently Asked Questions</h2>
+        <p style="margin:0 0 18px; color:var(--muted); font-size:14px;">Helpful answers for dining guests, families, and event organizers.</p>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq1" onclick="toggleFaq(this)">
+              <span>Can we customize menus for vegetarian, Jain, or mixed events?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="faq1" class="faq-panel open">
+              Yes. Both Cloud 9 and Navras as well as our banquet kitchen offer dedicated vegetarian preparation alongside curated Indian, Tandoor, Oriental, and dessert live counters.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq2" onclick="toggleFaq(this)">
+              <span>How early should we enquire for wedding or banquet dates?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="faq2" class="faq-panel">
+              For peak celebration dates and weekend evenings, reaching out 3–6 weeks ahead helps secure preferred time slots and full customization. Weekday group tables and corporate dinners can often be arranged with shorter notice.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq3" onclick="toggleFaq(this)">
+              <span>Can we reserve private sections at Cloud 9 or Navras for group dinners?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="faq3" class="faq-panel">
+              Yes. Share your group size and preferred outlet in the reservation form and our floor team can arrange dedicated cluster seating, curated starter platters, and celebration cakes.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq4" onclick="toggleFaq(this)">
+              <span>Do you handle outdoor catering at private residences or venues?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="faq4" class="faq-panel">
+              Yes. Our Outdoor Catering brigade brings trained chefs, live tandoor/chaat stations, chafing setup, and uniformed service stewards directly to home terraces, farmhouses, and community halls.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq5" onclick="toggleFaq(this)">
+              <span>What are your delivery charges, packaging fees, and payment options?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="faq5" class="faq-panel">
+              Home delivery is <strong>FREE on orders ₹350+</strong> (flat ₹50 under ₹350 — <strong>no packing charge when delivery fee applies</strong>). On self-pickup and FREE delivery orders (₹350+), there is <strong>no extra packing charge for Roti, Naan &amp; Naan Puri</strong>; standard packing applies only to other items (₹7/item at Navras, ₹10/item at Cloud IX), plus 5% GST. We accept <strong>QR / UPI Payment Only</strong> (no Cash on Delivery) — our outlet team shares the official QR code on WhatsApp when confirming your order.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq6" onclick="toggleFaq(this)">
+              <span>When is Cloud 9 closed for its weekly off?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="faq6" class="faq-panel">
+              <strong>Cloud 9 (Restaurant &amp; Silver Lining Bar) is closed every Monday</strong> for its weekly off and open Tuesday through Sunday. Navras Restaurant &amp; Catering remains open for inquiries and delivery orders on Mondays.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="notices" class="section notice-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px;">Pinned Bulletin · Live Updates</div>
+          <h2>Events, Offers &amp; Campaign Notice Board</h2>
+          <p>Check active delivery offers, upcoming celebrations across Cloud IX &amp; Navras, and shareable marketing campaigns.</p>
+        </div>
+        <div class="filter-pills" style="margin-bottom:0;" role="group" aria-label="Filter notice board">
+          <button type="button" class="pill-btn active" data-notice-filter="all" aria-pressed="true" onclick="filterNotices('all')">All Notices</button>
+          <button type="button" class="pill-btn" data-notice-filter="offer" aria-pressed="false" onclick="filterNotices('offer')">Live Offers</button>
+          <button type="button" class="pill-btn" data-notice-filter="event" aria-pressed="false" onclick="filterNotices('event')">Upcoming Events</button>
+          <button type="button" class="pill-btn" data-notice-filter="campaign" aria-pressed="false" onclick="filterNotices('campaign')">Marketing Campaigns</button>
+        </div>
+      </div>
+
+      <p id="noticeLoadingStatus" class="sr-only" role="status"></p>
+      <div id="noticeSpotlight" class="skeleton" aria-busy="true" inert aria-hidden="true">
+        <article class="nye-spotlight">
+          <div class="nye-poster-col">
+            <div class="skel-poster-box"></div>
+          </div>
+          <div class="nye-info-col">
+            <div class="skel-row">
+              <span class="skel-pill" style="width:140px;height:24px;"></span>
+              <span class="skel-pill" style="width:180px;height:24px;"></span>
+            </div>
+            <span class="skel-line h-lg"></span>
+            <span class="skel-line w-85"></span>
+            <div class="skel-row">
+              <span class="skel-pill" style="width:92px;height:24px;"></span>
+              <span class="skel-pill" style="width:110px;height:24px;"></span>
+              <span class="skel-pill" style="width:136px;height:24px;"></span>
+              <span class="skel-pill" style="width:120px;height:24px;"></span>
+            </div>
+            <span class="skel-block" style="height:44px;border-radius:12px;"></span>
+            <div class="skel-row">
+              <span class="skel-pill" style="width:170px;height:40px;border-radius:10px;"></span>
+              <span class="skel-pill" style="width:128px;height:40px;border-radius:10px;"></span>
+              <span class="skel-pill" style="width:96px;height:40px;border-radius:10px;"></span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div id="noticeBoardGrid" class="notice-board-grid skeleton" aria-busy="true" inert aria-hidden="true">
+        <article class="notice-card">
+          <div class="skel-between"><span class="skel-pill" style="width:88px;height:20px;"></span><span class="skel-line" style="width:68px;"></span></div>
+          <span class="skel-line h-md"></span>
+          <span class="skel-line w-40"></span>
+          <span class="skel-line"></span>
+          <span class="skel-line w-85"></span>
+          <div class="skel-row" style="margin-top:8px;"><span class="skel-pill" style="width:108px;height:32px;border-radius:9px;"></span><span class="skel-pill" style="width:64px;height:32px;border-radius:9px;"></span></div>
+        </article>
+        <article class="notice-card tone-event">
+          <div class="skel-between"><span class="skel-pill" style="width:104px;height:20px;"></span><span class="skel-line" style="width:74px;"></span></div>
+          <span class="skel-line h-md"></span>
+          <span class="skel-line w-55"></span>
+          <span class="skel-line"></span>
+          <span class="skel-line w-70"></span>
+          <div class="skel-row" style="margin-top:8px;"><span class="skel-pill" style="width:118px;height:32px;border-radius:9px;"></span><span class="skel-pill" style="width:64px;height:32px;border-radius:9px;"></span></div>
+        </article>
+        <article class="notice-card tone-campaign">
+          <div class="skel-between"><span class="skel-pill" style="width:118px;height:20px;"></span><span class="skel-line" style="width:66px;"></span></div>
+          <span class="skel-line h-md"></span>
+          <span class="skel-line w-40"></span>
+          <span class="skel-line"></span>
+          <span class="skel-line w-85"></span>
+          <div class="skel-row" style="margin-top:8px;"><span class="skel-pill" style="width:112px;height:32px;border-radius:9px;"></span><span class="skel-pill" style="width:64px;height:32px;border-radius:9px;"></span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-card">
+          <img src="assets/logo.png" alt="GN Hospitality — Restaurant &amp; Catering" width="184" height="126" loading="lazy" />
+        </div>
+        <p style="margin:0 0 10px; font-size:13.5px; color:#bcc8dc; max-width:34ch;">
+          Thoughtful dining, banquets, and hospitality operations uniting guest service across Cloud 9 and Navras.
+        </p>
+        <div id="footerCityLabel" style="font-size:12.5px; color:#ffe2ac;">Kolkata Metro Area</div>
+      </div>
+
+      <div>
+        <h4>Outlets &amp; Showcase</h4>
+        <ul class="footer-links">
+          <li><a href="#outlets">Cloud 9 Lounge</a></li>
+          <li><a href="#outlets">Navras Dining</a></li>
+          <li><a href="#menu">3D Scrapbook Menu</a></li>
+          <li><a href="#reviews">Guest Impressions</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Events &amp; Catering</h4>
+        <ul class="footer-links">
+          <li><a href="#banquets" onclick="prefillBooking('Banquet & Wedding Hall')">Weddings &amp; Receptions</a></li>
+          <li><a href="#banquets" onclick="prefillBooking('Corporate Event')">Corporate Events</a></li>
+          <li><a href="#banquets" onclick="prefillBooking('Outdoor Catering')">Outdoor Catering</a></li>
+          <li><a href="#book">Reserve a Table</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact &amp; Order Desk</h4>
+        <ul class="footer-links">
+          <li id="footerContactPhone"><strong>Cloud 9:</strong> <a href="tel:+917596827576">+91 75968 27576</a> · <a href="mailto:cloud9@gnhost.qd.je">cloud9@gnhost.qd.je</a></li>
+          <li id="footerContactEmail"><strong>Navras:</strong> <a href="tel:+917596837576">+91 75968 37576</a> · <a href="mailto:navras@gnhost.qd.je">navras@gnhost.qd.je</a></li>
+          <li><a href="#menu">Order Delivery Online</a></li>
+          <li><a href="#book">Send Event Inquiry</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026–2027 G.N Hospitality Services · All rights reserved.</span>
+      <span>Designed for Memorable Dining &amp; Celebrations · Cloud 9 &amp; Navras</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Delivery Cart Bar -->
+<div id="cartFloatingBar" class="cart-floating-bar hidden" role="region" aria-label="Active food order">
+  <div>
+    <strong>Your Food Order Basket</strong>
+    <span id="floatingCartSummary">0 items</span>
+  </div>
+  <button type="button" class="btn btn-gold btn-sm" onclick="openCartModal()">Review &amp; Checkout →</button>
+</div>
+
+<!-- Delivery & Order Checkout Drawer -->
+<div id="cartModal" class="cart-modal" role="dialog" aria-modal="true" aria-label="Food Order Checkout">
+  <div class="cart-drawer">
+    <div class="cart-drawer-head">
+      <div>
+        <h3>Your Order &amp; Delivery</h3>
+        <span style="font-size:12px; color:var(--muted);">Direct kitchen dispatch · +5% GST Applicable</span>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeCartModal()">Close</button>
+    </div>
+
+    <div class="cart-drawer-body">
+      <div id="cartOutletTabs" class="filter-pills" style="margin-bottom:0;" role="group" aria-label="Select kitchen basket"></div>
+      <div id="cartOutletContactNote" class="cart-outlet-note"></div>
+      <div id="cartBarWarning" class="form-status show warn hidden" style="margin-top:0;"></div>
+
+      <div id="cartItemsList"></div>
+      <div id="cartBillSummary" class="bill-box"></div>
+
+      <form id="cartCheckoutForm" onsubmit="event.preventDefault(); submitDeliveryOrder('whatsapp');">
+        <div class="form-grid">
+          <div class="form-field full">
+            <label for="delMode">Fulfillment Mode</label>
+            <select id="delMode" onchange="setOrderMode(this.value)">
+              <option value="delivery">Home Delivery</option>
+              <option value="pickup">Self-Pickup</option>
+              <option value="prebook">Dine-In Prebook</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="delName">Your Name</label>
+            <input id="delName" type="text" placeholder="Full Name" required />
+          </div>
+          <div class="form-field">
+            <label for="delPhone">Phone / WhatsApp</label>
+            <input id="delPhone" type="tel" placeholder="+91 98XXX XXXXX" required />
+          </div>
+          <div id="delAddressFields" class="form-field full">
+            <label for="delAddress">Delivery Address (Flat / House / Street)</label>
+            <textarea id="delAddress" rows="2" placeholder="Complete delivery address..." required></textarea>
+          </div>
+          <div class="form-field full">
+            <label for="delLandmark">Landmark / Area</label>
+            <input id="delLandmark" type="text" placeholder="Near gate / tower / road" />
+          </div>
+          <div class="form-field full">
+            <input id="delPayment" type="hidden" value="QR / UPI Payment Only" />
+            <div class="qr-pay-box">
+              <div class="qr-pay-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h7"/></svg>
+              </div>
+              <div>
+                <strong>QR / UPI Payment Only (No Cash on Delivery)</strong>
+                <span>Send your order ticket on WhatsApp — the outlet team replies with the official payment QR code for quick confirmation.</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-field full">
+            <label for="delNotes">Cooking / Packing Instructions (Optional)</label>
+            <input id="delNotes" type="text" placeholder="e.g. Less spicy, extra onions, cutlery needed" />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Place Order via WhatsApp</button>
+          <button type="button" class="btn btn-gold" onclick="submitDeliveryOrder('email')">Send via Email</button>
+          <button type="button" class="btn btn-outline" onclick="submitDeliveryOrder('copy')">Copy Ticket</button>
+        </div>
+      </form>
+      <div id="cartOrderStatus" class="form-status" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Menu & Event Image Lightbox Modal -->
+<div id="lightboxModal" class="lightbox" role="dialog" aria-modal="true" aria-label="Menu &amp; Event Image Preview">
+  <div class="lightbox-inner">
+    <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+    <div class="lightbox-bar">
+      <strong id="lightboxCaption" style="font-size:14px;"></strong>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="stepLightbox(-1)">Prev</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="stepLightbox(1)">Next</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeLightbox()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+<script src="delivery.js"></script>
+<script src="scrapbook.js"></script>
+<script src="notices.js"></script>
+</body>
+</html>
